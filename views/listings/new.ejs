@@ -1,0 +1,101 @@
+<% layout("/layouts/boilerplate") -%>
+<body>
+  <div class="row mt-3">
+    <div class="col-12 col-md-8 offset-md-2">
+      <h1>Create New Listings</h1>
+
+      <form
+        method="POST"
+        action="/listings"
+        novalidate
+        class="needs-validation"
+        enctype="multipart/form-data"
+      >
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input
+            type="text"
+            placeholder="Enter title here"
+            name="listing[title]"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Title Looks good</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            placeholder="Enter description"
+            name="listing[description]"
+            class="form-control"
+            required
+          ></textarea>
+          <div class="invalid-feedback">Please add Description</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload Image</label>
+          <input type="file" name="listing[image][url]" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label> 
+          <select class="form-select" aria-label="Default select example" name="listing[category]">
+  <option selected disabled>Open this select menu</option>
+  <option value="Trending">Trending</option>
+  <option value="Rooms">Rooms</option>
+  <option value="Farms">Farms</option>
+  <option value="Iconic cities">Iconic cities</option>
+  <option value="Amazing pools">Amazing pools</option>
+  <option value="Beach">Beach</option>
+  <option value="Castles">Castles</option>
+  <option value="Arctic">Arctic</option>
+</select>
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input
+            type="text"
+            placeholder="WestBengal"
+            name="listing[location]"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Enter location</div>
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input
+              type="number"
+              placeholder="1200"
+              name="listing[price]"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Enter Valid price</div>
+          </div>
+
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input
+              type="text"
+              placeholder="India"
+              name="listing[country]"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Enter Your Country</div>
+          </div>
+
+        </div>
+
+        <button class="btn btn-dark add-btn mt-2 mb-3">Add</button>
+        <br /><br />
+      </form>
+    </div>
+  </div>
+</body>
